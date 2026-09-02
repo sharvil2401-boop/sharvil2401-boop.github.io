@@ -1150,6 +1150,120 @@ footer{
 </div>
 </div>
 </div>
+<div class="project-card map-card rev" style="margin-top:2rem">
+<div class="project-cover">
+<div class="project-cover-grid"></div>
+<div class="project-cover-lines"><span></span><span></span><span></span></div>
+<div class="project-cover-top">
+<span class="pc-cover-pill">Research code · 2026</span>
+<span class="pc-cover-country">Open source · MIT</span>
+</div>
+<div class="project-cover-bottom">
+<span class="pc-cover-stat">SWOT Pipeline</span>
+<span class="pc-cover-note">Satellite to discharge · tested in CI</span>
+</div>
+</div>
+<div class="project-content">
+<div class="pc-header">
+<div class="pc-kicker">Thesis code, published as a reproducible pipeline</div>
+<div class="pc-title">swot-rhine-discharge: from SWOT altimetry to river discharge</div>
+</div>
+<div class="pc-meta-row">
+<span class="pc-meta-item"><span class="pc-meta-dot"></span>Python · pandas · Rasterio</span>
+<span class="pc-meta-item"><span class="pc-meta-dot"></span>Runs on bundled data in under a minute</span>
+</div>
+<p class="pc-desc">The numbered pipeline behind the thesis: SWOT reach and node products are cleaned and de-duplicated, a 1 m echo-sounded DEM is sampled along fixed cross-sections to turn each observed water level into a <strong>wetted area and width</strong>, and a modified Manning formulation returns discharge for two slope branches. Manning n is calibrated in closed form, then re-evaluated with a <strong>70/30 split, 5-fold cross-validation and a bootstrap confidence interval</strong>, and measurement uncertainty is propagated to every pass. The Kaub chain ships with its processed inputs, so GitHub Actions re-runs discharge, calibration and validation on every push and checks the numbers.</p>
+<div class="pc-detail-grid">
+<div class="pc-detail">
+<div class="pc-detail-label">Method</div>
+<div class="pc-detail-value">Modified Manning (Durand 2023) · DEM-anchored cross-sections · closed-form n calibration</div>
+</div>
+<div class="pc-detail">
+<div class="pc-detail-label">Validation</div>
+<div class="pc-detail-value">PegelOnline gauges · GloFAS and GEOGloWS · split-sample, k-fold, bootstrap</div>
+</div>
+<div class="pc-detail">
+<div class="pc-detail-label">Engineering</div>
+<div class="pc-detail-value">Path-relative scripts · bundled sample data · pytest smoke test · CI on every push</div>
+</div>
+<div class="pc-detail">
+<div class="pc-detail-label">Scope</div>
+<div class="pc-detail-value">Kaub reference chain, 4-station comparison, 320 km longitudinal profiles</div>
+</div>
+</div>
+<div class="pc-tags">
+<span class="pc-tag">SWOT</span>
+<span class="pc-tag">Python</span>
+<span class="pc-tag">Uncertainty propagation</span>
+<span class="pc-tag">Cross-validation</span>
+<span class="pc-tag">GitHub Actions</span>
+</div>
+<div class="pc-footer">
+<span class="pc-footer-links">
+<a class="btn-secondary" href="https://github.com/Sharvil2410/swot-rhine-discharge" target="_blank" rel="noopener" style="padding:11px 22px;font-size:0.64rem">Source on GitHub</a>
+<a class="btn-secondary" href="https://purl.utwente.nl/essays/108292" target="_blank" rel="noopener" style="padding:11px 22px;font-size:0.64rem">Thesis report</a>
+</span>
+<span class="pc-status-pill">Open source · 2026</span>
+</div>
+</div>
+</div>
+<div class="project-card map-card rev" style="margin-top:2rem">
+<div class="project-cover">
+<div class="project-cover-grid"></div>
+<div class="project-cover-lines"><span></span><span></span><span></span></div>
+<div class="project-cover-top">
+<span class="pc-cover-pill">Tool · 2026</span>
+<span class="pc-cover-country">Open source · MIT</span>
+</div>
+<div class="project-cover-bottom">
+<span class="pc-cover-stat">DEM Tiler</span>
+<span class="pc-cover-note">84 GB in, web tiles out</span>
+</div>
+</div>
+<div class="project-content">
+<div class="pc-header">
+<div class="pc-kicker">Geospatial tooling, extracted from the digital twin</div>
+<div class="pc-title">dem-hillshade-tiler: streamed hillshade and XYZ tiles for DEMs that break the usual tools</div>
+</div>
+<div class="pc-meta-row">
+<span class="pc-meta-item"><span class="pc-meta-dot"></span>Rasterio · GDAL · NumPy</span>
+<span class="pc-meta-item"><span class="pc-meta-dot"></span>Tested on Windows and Linux</span>
+</div>
+<p class="pc-desc">A command-line tool for DEMs that are too large or too oddly written for gdal2tiles: it streams the source row by row with bounded memory, decimates without aliasing, hillshades in overlapping chunks so seams never show, and writes a QGIS-ready GeoTIFF with overviews. A second stage cuts a <strong>sparse Web Mercator tile pyramid</strong> through a grid-aligned WarpedVRT, reading only the children of tiles that held data, and emits metadata that drops straight into <strong>CesiumJS, Leaflet or MapLibre</strong>. Born from the 84 GB Rhine DEM; verified by a synthetic-DEM test suite that runs on every push.</p>
+<div class="pc-detail-grid">
+<div class="pc-detail">
+<div class="pc-detail-label">Handles</div>
+<div class="pc-detail-value">No overviews · striped rows · broken CRS tags · stale PROJ installs</div>
+</div>
+<div class="pc-detail">
+<div class="pc-detail-label">Output</div>
+<div class="pc-detail-value">Hillshade GeoTIFF with overviews · RGBA {z}/{x}/{y}.png pyramid · JSON metadata</div>
+</div>
+<div class="pc-detail">
+<div class="pc-detail-label">Engineering</div>
+<div class="pc-detail-value">argparse CLI · pytest on a synthetic DEM · CI matrix (Ubuntu, Windows; Python 3.11, 3.12)</div>
+</div>
+<div class="pc-detail">
+<div class="pc-detail-label">Used by</div>
+<div class="pc-detail-value">The Rhine River Monitoring dashboard, 8,500 tiles over 320 km</div>
+</div>
+</div>
+<div class="pc-tags">
+<span class="pc-tag">Rasterio</span>
+<span class="pc-tag">WarpedVRT</span>
+<span class="pc-tag">XYZ tiles</span>
+<span class="pc-tag">CLI</span>
+<span class="pc-tag">CI matrix</span>
+</div>
+<div class="pc-footer">
+<span class="pc-footer-links">
+<a class="btn-secondary" href="https://github.com/Sharvil2410/dem-hillshade-tiler" target="_blank" rel="noopener" style="padding:11px 22px;font-size:0.64rem">Source on GitHub</a>
+<a class="btn-secondary" href="https://sharvil2410.github.io/Rhine-River-Monitoring/" target="_blank" rel="noopener" style="padding:11px 22px;font-size:0.64rem">See the tiles live</a>
+</span>
+<span class="pc-status-pill">Open source · 2026</span>
+</div>
+</div>
+</div>
 </div>
 <div class="journey-sub rev">Research Output</div>
 <div class="pub-list">
