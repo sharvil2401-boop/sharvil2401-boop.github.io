@@ -12,7 +12,7 @@ index.html                        the entire site (inline CSS + JS, no build ste
 assets/profile.jpg                portrait
 assets/og-image.png               1200x630 social preview card
 assets/Sharvil_Upadhye_CV.pdf     downloadable CV
-demos/spotlight-tabs/             built Spotlight Tabs demo (static; rebuild with npm run build:portfolio in spotlight-tabs/)
+demos/spotlight-tabs/             the portfolio inside the Spotlight Tabs design (static; source kept locally in spotlight-portfolio/)
 ```
 
 There is no framework, no bundler and no `npm install`. The page is one HTML file with its
