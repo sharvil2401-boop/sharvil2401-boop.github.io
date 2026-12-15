@@ -1,6 +1,6 @@
 # Sharvil Upadhye — personal portfolio
 
-Source for my portfolio site, live at **<https://sharvil2410.github.io/>**.
+Source for my portfolio site, live at **<https://sharvil2401-boop.github.io/>**.
 
 A single self-contained page: satellite altimetry, river hydraulics and Earth observation
 work, built around an MSc thesis on estimating Rhine discharge from the SWOT mission.
