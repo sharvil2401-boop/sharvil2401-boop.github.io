@@ -1,2 +1,4 @@
 # superseded dark-dashboard draft, kept locally as a backup, never deployed
 index_dark_v1.html
+# source of the Spotlight Tabs demo, kept locally; the built page in demos/spotlight-tabs/ is what gets published
+/spotlight-tabs/
