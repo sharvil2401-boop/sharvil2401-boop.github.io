@@ -2,22 +2,26 @@
 
 Source for my portfolio site, live at **<https://sharvil2401-boop.github.io/>**.
 
-A single self-contained page: satellite altimetry, river hydraulics and Earth observation
+A portfolio of satellite altimetry, river hydraulics and Earth observation
 work, built around an MSc thesis on estimating Rhine discharge from the SWOT mission.
 
 ## What's here
 
 ```
-index.html                        the entire site (inline CSS + JS, no build step)
+index.html                        the home page (React + TypeScript, built with Vite)
 assets/profile.jpg                portrait
 assets/og-image.png               1200x630 social preview card
 assets/Sharvil_Upadhye_CV.pdf     downloadable CV
-demos/spotlight-tabs/             the portfolio inside the Spotlight Tabs design (static; source kept locally in spotlight-portfolio/)
+app/                              scripts and styles of the home page (built from spotlight-portfolio/, kept locally)
+classic.html                      the earlier vintage-cartographer design
+demos/spotlight-tabs/             redirect to the home page (the old demo address)
 ```
 
-There is no framework, no bundler and no `npm install`. The page is one HTML file with its
-CSS and JavaScript inlined, so it loads fast and will still work unchanged in ten years.
-The only external request is to Google Fonts.
+The home page is a dark glass tab bar under a beam of light, one tab per section. Its
+source (React, TypeScript, Vite) is kept outside this repo; only the built page is
+published, so serving the folder needs no build step. `classic.html` is the earlier
+single-file design with its CSS and JavaScript inlined. The only external request is to
+Google Fonts.
 
 ## Running it locally
 
